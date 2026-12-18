@@ -1,0 +1,61 @@
+[manifest]
+dump_lua = true
+priority = 0
+version = "1.0.0"
+
+# Angle/Beat snap saving ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''imgui.Text("Angle: " .. angleSnapText)
+end'''
+payload = '''
+mods.editor_snaps.config.angleSnap = self.angleSnap
+mods.editor_snaps.config.customAngleSnap = self.customAngleSnap
+'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.angleSnapValues = { 8, 12, 16, 24, 32 }
+self.angleSnap = 3
+self.customAngleSnap = 32'''
+payload = '''
+self.angleSnapValues = mods.editor_snaps.config.angleSnapValues
+self.angleSnap = mods.editor_snaps.config.saveAngleBeatSnap and mods.editor_snaps.config.angleSnap or mods.editor_snaps.config.angleDefault
+self.customAngleSnap = mods.editor_snaps.config.saveAngleBeatSnap and mods.editor_snaps.config.customAngleSnap or mods.editor_snaps.config.customAngleDefault
+'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''imgui.Text("Beat: " .. beatSnapText)
+end'''
+payload = '''
+mods.editor_snaps.config.beatSnap = self.beatSnap
+mods.editor_snaps.config.customBeatSnap = self.customBeatSnap
+'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''self.beatSnapValues = { 1, 2, 3, 4, 5, 6, 8, 12, 16 }
+self.beatSnap = 2
+self.customBeatSnap = 16'''
+payload = '''
+self.beatSnapValues = mods.editor_snaps.config.beatSnapValues
+self.beatSnap = mods.editor_snaps.config.saveAngleBeatSnap and mods.editor_snaps.config.beatSnap or mods.editor_snaps.config.beatDefault
+self.customBeatSnap = mods.editor_snaps.config.saveAngleBeatSnap and mods.editor_snaps.config.customBeatSnap or mods.editor_snaps.config.customBeatDefault
+'''
+position = "at"
+target = "states/Editor.lua"
+times = 1
