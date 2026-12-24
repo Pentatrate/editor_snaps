@@ -1,7 +1,7 @@
 {
 	"id": "editor_snaps",
 	"name": "Editor Snaps",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"author": "Pentatrate",
 	"description": "Save snaps between sessions or set their default and cycleable values.",
 	"config": {},
